@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EatFresh — Natural Preservatives</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .font-display { font-family: 'DM Serif Display', serif; }
+    .font-body { font-family: 'Outfit', sans-serif; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .anim-fade-up { animation: fadeUp 0.7s ease-out both; }
+    .anim-delay-1 { animation-delay: 0.1s; }
+    .anim-delay-2 { animation-delay: 0.2s; }
+    .anim-delay-3 { animation-delay: 0.3s; }
+    .anim-delay-4 { animation-delay: 0.4s; }
+    .anim-delay-5 { animation-delay: 0.5s; }
+    .anim-delay-6 { animation-delay: 0.6s; }
+    .anim-scale-in { animation: scaleIn 0.6s ease-out both; }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+    .grain-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background-color: #F7F3ED;"><!-- Navigation -->
+   <nav id="main-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background-color: rgba(247,243,237,0.9); backdrop-filter: blur(12px);">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+     <div class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background-color: #4A7C59;"><i data-lucide="leaf" style="width:18px;height:18px;color:#F7F3ED;"></i>
+      </div><span id="nav-logo" class="font-display text-xl" style="color: #2B2B2B;">EatFresh</span>
+     </div>
+     <div class="hidden md:flex items-center gap-8"><a href="#why" class="nav-link text-sm font-medium" style="color: #5A5A5A;">Why Natural</a> <a href="#preservatives" class="nav-link text-sm font-medium" style="color: #5A5A5A;">Preservatives</a> <a href="#tips" class="nav-link text-sm font-medium" style="color: #5A5A5A;">Tips</a> <a href="#cta" class="px-5 py-2 rounded-full text-sm font-semibold transition-opacity hover:opacity-85" style="background-color: #4A7C59; color: #F7F3ED;" id="nav-cta-btn">Get Started</a>
+     </div><button id="mobile-menu-btn" class="md:hidden" style="color: #2B2B2B;"> <i data-lucide="menu" style="width:24px;height:24px;"></i> </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-3"><a href="#why" class="text-sm font-medium py-2" style="color: #5A5A5A;">Why Natural</a> <a href="#preservatives" class="text-sm font-medium py-2" style="color: #5A5A5A;">Preservatives</a> <a href="#tips" class="text-sm font-medium py-2" style="color: #5A5A5A;">Tips</a>
+    </div>
+   </nav><!-- Hero -->
+   <section class="relative w-full pt-32 pb-20 px-6 grain-overlay">
+    <div class="max-w-5xl mx-auto text-center">
+     <div class="anim-fade-up anim-delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-6 tracking-wide uppercase" style="background-color: #E8E0D4; color: #4A7C59;"><i data-lucide="sparkles" style="width:14px;height:14px;"></i> 100% Nature-Powered
+     </div>
+     <h1 id="hero-title" class="font-display anim-fade-up anim-delay-2 text-5xl md:text-7xl leading-tight mb-6" style="color: #2B2B2B;">Preserve Food,<br>
+      Not Chemicals</h1>
+     <p id="hero-subtitle" class="anim-fade-up anim-delay-3 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" style="color: #5A5A5A;">Discover how nature's own ingredients keep your food fresh, safe, and bursting with flavor — without any synthetic additives.</p>
+     <div class="anim-fade-up anim-delay-4 flex flex-col sm:flex-row gap-4 justify-center"><a href="#preservatives" class="px-8 py-3.5 rounded-full font-semibold transition-opacity hover:opacity-85 inline-flex items-center gap-2" style="background-color: #4A7C59; color: #F7F3ED;"> Explore Preservatives <i data-lucide="arrow-down" style="width:16px;height:16px;"></i> </a> <a href="#why" class="px-8 py-3.5 rounded-full font-semibold border-2 transition-colors hover:bg-opacity-10 inline-flex items-center gap-2" style="border-color: #2B2B2B; color: #2B2B2B;"> Learn More </a>
+     </div>
+    </div><!-- Decorative blobs -->
+    <div class="absolute top-20 left-10 w-48 h-48 rounded-full opacity-20 blur-3xl" style="background-color: #4A7C59;"></div>
+    <div class="absolute bottom-10 right-10 w-64 h-64 rounded-full opacity-15 blur-3xl" style="background-color: #D4A843;"></div>
+   </section><!-- Why Natural Section -->
+   <section id="why" class="w-full py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-14">
+      <p class="text-xs font-semibold tracking-widest uppercase mb-3" style="color: #4A7C59;">The EatFresh Philosophy</p>
+      <h2 id="why-title" class="font-display text-4xl md:text-5xl mb-4" style="color: #2B2B2B;">Why Go Natural?</h2>
+      <p class="max-w-xl mx-auto" style="color: #5A5A5A;">Synthetic preservatives may extend shelf life, but at what cost? Nature offers powerful alternatives that protect your food and your health.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="card-hover rounded-2xl p-8" style="background-color: #FFFFFF;">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background-color: #EDF5F0;"><i data-lucide="heart-pulse" style="width:22px;height:22px;color:#4A7C59;"></i>
+       </div>
+       <h3 class="font-display text-xl mb-3" style="color: #2B2B2B;">Healthier Living</h3>
+       <p class="text-sm leading-relaxed" style="color: #5A5A5A;">Natural preservatives are free from harmful chemicals linked to allergies, hormone disruption, and long-term health concerns.</p>
+      </div>
+      <div class="card-hover rounded-2xl p-8" style="background-color: #FFFFFF;">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background-color: #FDF6E8;"><i data-lucide="cherry" style="width:22px;height:22px;color:#D4A843;"></i>
+       </div>
+       <h3 class="font-display text-xl mb-3" style="color: #2B2B2B;">Better Flavor</h3>
+       <p class="text-sm leading-relaxed" style="color: #5A5A5A;">Ingredients like rosemary, citrus, and honey don't just preserve — they enhance taste and add depth to your favorite dishes.</p>
+      </div>
+      <div class="card-hover rounded-2xl p-8" style="background-color: #FFFFFF;">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background-color: #EDF5F0;"><i data-lucide="trees" style="width:22px;height:22px;color:#4A7C59;"></i>
+       </div>
+       <h3 class="font-display text-xl mb-3" style="color: #2B2B2B;">Eco-Friendly</h3>
+       <p class="text-sm leading-relaxed" style="color: #5A5A5A;">Sourced from plants and minerals, natural preservatives are biodegradable and leave a lighter footprint on our planet.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Preservatives Showcase -->
+   <section id="preservatives" class="w-full py-20 px-6" style="background-color: #2B2B2B;">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-14">
+      <p class="text-xs font-semibold tracking-widest uppercase mb-3" style="color: #D4A843;">Nature's Toolkit</p>
+      <h2 id="preservatives-title" class="font-display text-4xl md:text-5xl mb-4" style="color: #F7F3ED;">Top Natural Preservatives</h2>
+      <p class="max-w-xl mx-auto" style="color: #9A9A9A;">Each one is time-tested, science-backed, and ready for your kitchen.</p>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="preservatives-grid">
+     </div>
+    </div>
+   </section><!-- Tips Section -->
+   <section id="tips" class="w-full py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-14">
+      <p class="text-xs font-semibold tracking-widest uppercase mb-3" style="color: #4A7C59;">Practical Wisdom</p>
+      <h2 class="font-display text-4xl md:text-5xl mb-4" style="color: #2B2B2B;">Quick Preservation Tips</h2>
+     </div>
+     <div class="space-y-4" id="tips-accordion">
+     </div>
+    </div>
+   </section><!-- CTA -->
+   <section id="cta" class="w-full py-20 px-6">
+    <div class="max-w-3xl mx-auto rounded-3xl p-10 md:p-16 text-center relative overflow-hidden" style="background-color: #4A7C59;">
+     <div class="absolute top-0 right-0 w-40 h-40 rounded-full opacity-20 blur-2xl" style="background-color: #D4A843;"></div>
+     <div class="absolute bottom-0 left-0 w-56 h-56 rounded-full opacity-10 blur-3xl" style="background-color: #F7F3ED;"></div>
+     <div class="relative z-10"><i data-lucide="sprout" style="width:40px;height:40px;color:#F7F3ED;margin:0 auto 1rem;display:block;opacity:0.8;"></i>
+      <h2 id="cta-title" class="font-display text-3xl md:text-4xl mb-4" style="color: #F7F3ED;">Start Your Fresh Journey</h2>
+      <p class="mb-8 max-w-lg mx-auto" style="color: rgba(247,243,237,0.8);">Join thousands who've made the switch to natural preservation. Your food — and your body — will thank you.</p><button id="cta-btn" class="px-8 py-3.5 rounded-full font-semibold transition-transform hover:scale-105 inline-flex items-center gap-2" style="background-color: #F7F3ED; color: #4A7C59;"> <span id="cta-btn-text">Download Free Guide</span> <i data-lucide="download" style="width:16px;height:16px;"></i> </button>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="w-full py-10 px-6 border-t" style="border-color: #E8E0D4;">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+     <div class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-full flex items-center justify-center" style="background-color: #4A7C59;"><i data-lucide="leaf" style="width:14px;height:14px;color:#F7F3ED;"></i>
+      </div><span class="font-display text-lg" style="color: #2B2B2B;">EatFresh</span>
+     </div>
+     <p class="text-sm" style="color: #9A9A9A;">© 2025 EatFresh. Nourishing naturally.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+  // Preservatives data
+  const preservatives = [
+    { emoji: "🍋", name: "Citric Acid", source: "Citrus Fruits", desc: "Lowers pH to inhibit bacterial growth. Perfect for canning, jams, and marinades.", tag: "Antioxidant" },
+    { emoji: "🧂", name: "Salt", source: "Sea & Rock Deposits", desc: "Draws moisture from food through osmosis, creating an environment hostile to microbes.", tag: "Antimicrobial" },
+    { emoji: "🍯", name: "Honey", source: "Bees & Flowers", desc: "Low water activity and natural hydrogen peroxide make honey a powerful ancient preservative.", tag: "Antibacterial" },
+    { emoji: "🌿", name: "Rosemary Extract", source: "Rosemary Plant", desc: "Rich in carnosic acid, it prevents fats from going rancid and keeps meats fresh longer.", tag: "Antioxidant" },
+    { emoji: "🫒", name: "Vinegar", source: "Fermented Ethanol", desc: "Acetic acid creates an acidic environment that prevents spoilage bacteria and mold.", tag: "Acidifier" },
+    { emoji: "🧄", name: "Garlic", source: "Allium Family", desc: "Allicin compounds provide natural antimicrobial properties that fight food-borne pathogens.", tag: "Antimicrobial" }
+  ];
+
+  const tips = [
+    { q: "How do I use salt for preservation?", a: "Use a ratio of about 3-5% salt by weight for most foods. Rub it evenly into meats or dissolve in water for brining vegetables. The key is thorough, even distribution." },
+    { q: "Can I combine natural preservatives?", a: "Absolutely! Combining methods (like salt + vinegar, or citric acid + refrigeration) is called 'hurdle technology' and is more effective than any single method alone." },
+    { q: "How long do naturally preserved foods last?", a: "It varies: salt-cured meats can last months, honey-preserved fruits up to a year, and vinegar pickles 1-2 years when properly sealed and stored in a cool, dark place." },
+    { q: "Are natural preservatives safe for everyone?", a: "Generally yes, but always consider allergies. For example, honey is unsafe for infants under 1 year. If you have specific dietary concerns, consult a healthcare provider." }
+  ];
+
+  // Render preservatives
+  const grid = document.getElementById('preservatives-grid');
+  preservatives.forEach((p, i) => {
+    grid.innerHTML += `
+      <div class="card-hover rounded-2xl p-6 border anim-scale-in" style="background-color: #363636; border-color: #444; animation-delay: ${i * 0.1}s;">
+        <div class="flex items-start justify-between mb-4">
+          <span class="text-4xl">${p.emoji}</span>
+          <span class="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full" style="background-color: rgba(212,168,67,0.15); color: #D4A843;">${p.tag}</span>
+        </div>
+        <h3 class="font-display text-xl mb-1" style="color: #F7F3ED;">${p.name}</h3>
+        <p class="text-xs mb-3 font-medium" style="color: #D4A843;">From: ${p.source}</p>
+        <p class="text-sm leading-relaxed" style="color: #9A9A9A;">${p.desc}</p>
+      </div>`;
+  });
+
+  // Render accordion
+  const accordion = document.getElementById('tips-accordion');
+  tips.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'rounded-xl overflow-hidden';
+    div.style.backgroundColor = '#FFFFFF';
+    div.innerHTML = `
+      <button onclick="toggleTip(this)" class="w-full flex items-center justify-between p-5 text-left font-medium transition-colors hover:bg-gray-50" style="color: #2B2B2B;">
+        <span class="pr-4">${t.q}</span>
+        <i data-lucide="chevron-down" style="width:18px;height:18px;color:#4A7C59;flex-shrink:0;" class="tip-icon transition-transform duration-300"></i>
+      </button>
+      <div class="tip-content max-h-0 overflow-hidden transition-all duration-300">
+        <p class="px-5 pb-5 text-sm leading-relaxed" style="color: #5A5A5A;">${t.a}</p>
+      </div>`;
+    accordion.appendChild(div);
+  });
+
+  function toggleTip(btn) {
+    const content = btn.nextElementSibling;
+    const icon = btn.querySelector('.tip-icon');
+    const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+    // Close all
+    document.querySelectorAll('.tip-content').forEach(c => c.style.maxHeight = '0px');
+    document.querySelectorAll('.tip-icon').forEach(ic => ic.style.transform = 'rotate(0deg)');
+    if (!isOpen) {
+      content.style.maxHeight = content.scrollHeight + 'px';
+      icon.style.transform = 'rotate(180deg)';
+    }
+  }
+
+  // Mobile menu
+  document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+  });
+
+  // Nav link style
+  document.querySelectorAll('.nav-link::after, .nav-link').forEach(l => {
+    const style = document.createElement('style');
+    style.textContent = `.nav-link::after { background-color: #4A7C59; }`;
+    document.head.appendChild(style);
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('mobile-menu').classList.add('hidden');
+    });
+  });
+
+  lucide.createIcons();
+
+  // Element SDK
+  const defaultConfig = {
+    hero_title: "Preserve Food,<br>Not Chemicals",
+    hero_subtitle: "Discover how nature's own ingredients keep your food fresh, safe, and bursting with flavor — without any synthetic additives.",
+    why_title: "Why Go Natural?",
+    preservatives_title: "Top Natural Preservatives",
+    cta_title: "Start Your Fresh Journey",
+    cta_button_text: "Download Free Guide",
+    background_color: "#F7F3ED",
+    surface_color: "#FFFFFF",
+    text_color: "#2B2B2B",
+    primary_action_color: "#4A7C59",
+    secondary_action_color: "#D4A843",
+    font_family: "DM Serif Display",
+    font_size: 16
+  };
+
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => {
+      const bg = config.background_color || defaultConfig.background_color;
+      const surface = config.surface_color || defaultConfig.surface_color;
+      const text = config.text_color || defaultConfig.text_color;
+      const primary = config.primary_action_color || defaultConfig.primary_action_color;
+      const accent = config.secondary_action_color || defaultConfig.secondary_action_color;
+      const ff = config.font_family || defaultConfig.font_family;
+      const fs = config.font_size || defaultConfig.font_size;
+      const displayStack = `${ff}, serif`;
+
+      // Background
+      document.getElementById('app-wrapper').style.backgroundColor = bg;
+
+      // Text colors
+      document.querySelectorAll('[style*="color: #2B2B2B"], #nav-logo').forEach(el => el.style.color = text);
+      document.getElementById('hero-title').style.color = text;
+      document.getElementById('why-title').style.color = text;
+
+      // Primary action
+      document.querySelectorAll('[style*="background-color: #4A7C59"]').forEach(el => {
+        if (el.tagName !== 'SECTION') el.style.backgroundColor = primary;
+      });
+      document.getElementById('cta').querySelector('.rounded-3xl').style.backgroundColor = primary;
+      document.querySelectorAll('[style*="color: #4A7C59"]').forEach(el => el.style.color = primary);
+
+      // Surface
+      document.querySelectorAll('.card-hover[style*="background-color: #FFFFFF"]').forEach(el => el.style.backgroundColor = surface);
+      document.querySelectorAll('#tips-accordion > div').forEach(el => el.style.backgroundColor = surface);
+
+      // Accent
+      document.querySelectorAll('[style*="color: #D4A843"]').forEach(el => el.style.color = accent);
+
+      // Text content
+      document.getElementById('hero-title').innerHTML = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('why-title').textContent = config.why_title || defaultConfig.why_title;
+      document.getElementById('preservatives-title').textContent = config.preservatives_title || defaultConfig.preservatives_title;
+      document.getElementById('cta-title').textContent = config.cta_title || defaultConfig.cta_title;
+      document.getElementById('cta-btn-text').textContent = config.cta_button_text || defaultConfig.cta_button_text;
+
+      // Font
+      document.querySelectorAll('.font-display').forEach(el => el.style.fontFamily = displayStack);
+
+      // Font size
+      document.getElementById('hero-title').style.fontSize = `${fs * 3.5}px`;
+      document.getElementById('hero-subtitle').style.fontSize = `${fs * 1.2}px`;
+      document.querySelectorAll('h2.font-display').forEach(el => el.style.fontSize = `${fs * 2.5}px`);
+      document.querySelectorAll('h3.font-display').forEach(el => el.style.fontSize = `${fs * 1.25}px`);
+    },
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+        { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+      fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ["hero_title", config.hero_title || defaultConfig.hero_title],
+      ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+      ["why_title", config.why_title || defaultConfig.why_title],
+      ["preservatives_title", config.preservatives_title || defaultConfig.preservatives_title],
+      ["cta_title", config.cta_title || defaultConfig.cta_title],
+      ["cta_button_text", config.cta_button_text || defaultConfig.cta_button_text]
+    ])
+  });
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ef488af612d7ef1',t:'MTc3NjY5MjE0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
